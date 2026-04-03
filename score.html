@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+    <link rel="stylesheet" href="score.css">
+</head>
+<body>
+
+    
+    <h1>Score Tracker</h1>
+
+    <p id="count">0</p>
+
+    <button onclick="increase5()" >Add 5</button>
+
+
+    <h2>Username - Form</h2>
+    <form id="form">
+        <input type="text" id="username" placeholder="Enter Username">
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="show"></p>
+
+    
+
+
+
+    <script>
+        let count = 0
+        function increase5(){
+            count = count + 5
+            let increase = document.getElementById("count")
+            increase.innerHTML = count
+        
+        }
+        
+        let form = document.getElementById("form")
+        let show = document.getElementById("show")
+        form.addEventListener("submit",function(event){
+            event.preventDefault()
+            let username = document.getElementById("username").value;
+            if(username.length<3){
+                show.innerHTML = "Username too short"
+                show.style.color = "red"
+                return
+                
+            }
+            show.innerHTML = "Congratulations, " + username + " accepted!"
+            show.style.color = "green"
+
+            document.getElementById("username").value = ""
+        })
+
+
+    </script>
+    
+</body>
+</html>
